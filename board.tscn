@@ -1,0 +1,761 @@
+[gd_scene format=3 uid="uid://ddvw3us0uws8x"]
+
+[ext_resource type="Texture2D" uid="uid://c1qt7s6krqph7" path="res://sprites/board_base.png" id="1_p0ybc"]
+[ext_resource type="FontFile" uid="uid://bofis6vjycx2u" path="res://font.fnt" id="2_nk23n"]
+[ext_resource type="Script" uid="uid://sl77tc02e4g7" path="res://audio_stream_player.gd" id="2_r6t13"]
+[ext_resource type="Texture2D" uid="uid://dqv4soqx54uvk" path="res://sprites/button.png" id="3_8l818"]
+[ext_resource type="Script" uid="uid://6pgayi4uvj7t" path="res://money.gd" id="3_o821d"]
+[ext_resource type="SpriteFrames" uid="uid://bjpfrqgftyrei" path="res://Cool_sprites/Splosion.tres" id="4_5qf1t"]
+[ext_resource type="Script" uid="uid://dm856ijfhrn3d" path="res://slider.gd" id="5_mrqbj"]
+[ext_resource type="Texture2D" uid="uid://b478l5snsr0f5" path="res://sprites/arrow2.png" id="5_nk23n"]
+[ext_resource type="Texture2D" uid="uid://3rsvwecu4ufk" path="res://sprites/slider.png" id="5_vf5bc"]
+[ext_resource type="Texture2D" uid="uid://ipipye4gjrs" path="res://sprites/slider_thingy.png" id="6_mgc1s"]
+[ext_resource type="Texture2D" uid="uid://hnlxi2mpo5ip" path="res://sprites/arrow1.png" id="7_5qf1t"]
+[ext_resource type="Texture2D" uid="uid://bv0kphe3hrpju" path="res://sprites/keyhole.png" id="7_tngv2"]
+[ext_resource type="Texture2D" uid="uid://c105rplavcplg" path="res://sprites/button2.png" id="8_c4ttu"]
+[ext_resource type="SpriteFrames" uid="uid://dlnsl8lc713nd" path="res://Cool_sprites/Knob_base.tres" id="10_1rang"]
+[ext_resource type="Script" uid="uid://gycj7rs3kx5s" path="res://slider_2.gd" id="10_cg1r7"]
+[ext_resource type="Texture2D" uid="uid://cmet57ijp4t2b" path="res://sprites/arrow.png" id="11_o821d"]
+[ext_resource type="Script" uid="uid://c0mihhh5k6qj8" path="res://knob.gd" id="12_1rang"]
+[ext_resource type="Script" uid="uid://dl2pem1860um8" path="res://keyhole.gd" id="12_8issi"]
+[ext_resource type="Texture2D" uid="uid://conqx5njsy56j" path="res://sprites/button2_open.png" id="13_mrqbj"]
+[ext_resource type="Texture2D" uid="uid://me050bnwuqgu" path="res://sprites/button2_open_pressed.png" id="14_cg1r7"]
+[ext_resource type="Script" uid="uid://cr0m5ar7bhnr5" path="res://button_2.gd" id="14_enpss"]
+[ext_resource type="Texture2D" uid="uid://47nvs27u664o" path="res://sprites/_broken_button.png" id="16_7plpp"]
+[ext_resource type="AudioStream" uid="uid://loi8h4tct43d" path="res://click.mp3" id="17_r6t13"]
+[ext_resource type="AudioStream" uid="uid://dwo7soshdohvb" path="res://splosion.mp3" id="19_b65qd"]
+[ext_resource type="Script" uid="uid://bwfivuf2sloar" path="res://audio_stream_player2.gd" id="20_ftc52"]
+
+[sub_resource type="GDScript" id="GDScript_8issi"]
+script/source = "extends Sprite2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+
+
+func _on_button_pressed() -> void:
+	pass # Replace with function body.
+"
+
+[node name="BoardBase" type="Sprite2D" unique_id=1661733487]
+position = Vector2(0, 480)
+scale = Vector2(2, 2)
+texture = ExtResource("1_p0ybc")
+offset = Vector2(320, 60)
+
+[node name="Money" type="Label" parent="." unique_id=1342529864]
+offset_left = 537.5
+offset_top = -3.0
+offset_right = 639.5
+offset_bottom = 19.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+text = "$0"
+horizontal_alignment = 2
+script = ExtResource("3_o821d")
+
+[node name="Slider" type="Sprite2D" parent="." unique_id=808118392]
+position = Vector2(128.5, 60)
+texture = ExtResource("5_vf5bc")
+script = ExtResource("5_mrqbj")
+
+[node name="Button" type="Button" parent="Slider" unique_id=1595478668]
+show_behind_parent = true
+offset_left = -4.0
+offset_top = -58.5
+offset_right = 4.0
+offset_bottom = 59.0
+
+[node name="Label2" type="Label" parent="Slider" unique_id=1367227851]
+offset_left = -4.5
+offset_top = 29.0
+offset_right = 78.5
+offset_bottom = 52.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_1"
+
+[node name="Label3" type="Label" parent="Slider/Label2" unique_id=1916683807]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -94.0
+offset_right = 83.5
+offset_bottom = -71.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_10"
+
+[node name="Label4" type="Label" parent="Slider/Label2" unique_id=179067527]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -10.4
+offset_right = 83.5
+offset_bottom = 12.6
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_2"
+
+[node name="Label5" type="Label" parent="Slider/Label2" unique_id=588051320]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -20.8
+offset_right = 83.5
+offset_bottom = 2.2000008
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_3"
+
+[node name="Label6" type="Label" parent="Slider/Label2" unique_id=602388526]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -31.2
+offset_right = 83.5
+offset_bottom = -8.200001
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_4"
+
+[node name="Label7" type="Label" parent="Slider/Label2" unique_id=342377446]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -41.6
+offset_right = 83.5
+offset_bottom = -18.599998
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_5"
+
+[node name="Label8" type="Label" parent="Slider/Label2" unique_id=1638922128]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -53.0
+offset_right = 83.5
+offset_bottom = -30.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_6"
+
+[node name="Label9" type="Label" parent="Slider/Label2" unique_id=469669525]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -63.4
+offset_right = 83.5
+offset_bottom = -40.4
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_7"
+
+[node name="Label10" type="Label" parent="Slider/Label2" unique_id=1502118317]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -73.8
+offset_right = 83.5
+offset_bottom = -50.800003
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_8"
+
+[node name="Label11" type="Label" parent="Slider/Label2" unique_id=756055819]
+layout_mode = 0
+offset_left = 0.5
+offset_top = -82.7
+offset_right = 83.5
+offset_bottom = -59.699997
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "_9"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Slider" unique_id=1709010324]
+position = Vector2(1, -68)
+scale = Vector2(0.15, 0.15)
+sprite_frames = ExtResource("4_5qf1t")
+
+[node name="Arrow2" type="Sprite2D" parent="Slider" unique_id=2056985896]
+position = Vector2(40.5, -5)
+texture = ExtResource("5_nk23n")
+
+[node name="Button4" type="Sprite2D" parent="Slider" unique_id=1689296134]
+position = Vector2(76.5, 47.5)
+texture = ExtResource("3_8l818")
+
+[node name="Label" type="Label" parent="Slider/Button4" unique_id=1148732861]
+offset_left = -34.5
+offset_top = -10.0
+offset_right = 33.5
+offset_bottom = 13.0
+theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 16
+text = "100$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SliderThingy2" type="Sprite2D" parent="Slider" unique_id=1798875878]
+position = Vector2(0, 41)
+texture = ExtResource("6_mgc1s")
+
+[node name="Label" type="Label" parent="Slider" unique_id=862179287]
+offset_left = 17.0
+offset_top = -55.0
+offset_right = 100.0
+offset_bottom = -32.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+text = "payout   +$$$"
+
+[node name="Label" type="Label" parent="Slider/Label" unique_id=2018697694]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 61.0
+offset_right = 142.0
+offset_bottom = 84.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+text = "$x1"
+
+[node name="Slider2" type="Sprite2D" parent="." unique_id=2032870670]
+position = Vector2(111.5, 60)
+texture = ExtResource("5_vf5bc")
+script = ExtResource("10_cg1r7")
+
+[node name="Button2" type="Button" parent="Slider2" unique_id=387974653]
+show_behind_parent = true
+offset_left = -4.0
+offset_top = -58.5
+offset_right = 4.0
+offset_bottom = 59.0
+
+[node name="Label3" type="Label" parent="Slider2" unique_id=1136196075]
+offset_left = -8.0
+offset_top = 29.0
+offset_right = 75.0
+offset_bottom = 52.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "1_"
+
+[node name="Label3" type="Label" parent="Slider2/Label3" unique_id=2132988196]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -94.0
+offset_right = 77.0
+offset_bottom = -71.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "10_"
+
+[node name="Label4" type="Label" parent="Slider2/Label3" unique_id=807424192]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -10.400002
+offset_right = 79.0
+offset_bottom = 12.599998
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "2_"
+
+[node name="Label5" type="Label" parent="Slider2/Label3" unique_id=1204031879]
+layout_mode = 0
+offset_left = -3.5
+offset_top = -20.800003
+offset_right = 79.5
+offset_bottom = 2.199997
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "3_"
+
+[node name="Label6" type="Label" parent="Slider2/Label3" unique_id=11820524]
+layout_mode = 0
+offset_left = -3.5
+offset_top = -31.199997
+offset_right = 79.5
+offset_bottom = -8.199997
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "4_"
+
+[node name="Label7" type="Label" parent="Slider2/Label3" unique_id=1227094825]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -41.6
+offset_right = 79.0
+offset_bottom = -18.599998
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "5_"
+
+[node name="Label8" type="Label" parent="Slider2/Label3" unique_id=1652639674]
+layout_mode = 0
+offset_left = -4.0
+offset_top = -53.0
+offset_right = 79.0
+offset_bottom = -30.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "6_"
+
+[node name="Label9" type="Label" parent="Slider2/Label3" unique_id=977892395]
+layout_mode = 0
+offset_left = -3.5
+offset_top = -63.4
+offset_right = 79.5
+offset_bottom = -40.4
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "7_"
+
+[node name="Label10" type="Label" parent="Slider2/Label3" unique_id=444960805]
+layout_mode = 0
+offset_left = -3.5
+offset_top = -73.8
+offset_right = 79.5
+offset_bottom = -50.800003
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "8_"
+
+[node name="Label11" type="Label" parent="Slider2/Label3" unique_id=270536071]
+layout_mode = 0
+offset_left = -1.5
+offset_top = -82.7
+offset_right = 81.5
+offset_bottom = -59.699997
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 12
+text = "9_"
+
+[node name="Label2" type="Label" parent="Slider2" unique_id=1387098485]
+offset_left = -95.5
+offset_top = -56.5
+offset_right = -12.5
+offset_bottom = -33.5
+theme_override_fonts/font = ExtResource("2_nk23n")
+text = "skill   +%"
+
+[node name="Label" type="Label" parent="Slider2/Label2" unique_id=1228239412]
+layout_mode = 0
+offset_left = 16.5
+offset_top = 62.0
+offset_right = 99.5
+offset_bottom = 85.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+text = "+0%"
+
+[node name="Arrow1" type="Sprite2D" parent="Slider2" unique_id=2110077876]
+position = Vector2(-48, -10)
+texture = ExtResource("7_5qf1t")
+
+[node name="Button5" type="Sprite2D" parent="Slider2" unique_id=856129972]
+position = Vector2(-74, 47.5)
+texture = ExtResource("3_8l818")
+
+[node name="Label" type="Label" parent="Slider2/Button5" unique_id=1334399833]
+offset_left = -34.5
+offset_top = -10.0
+offset_right = 33.5
+offset_bottom = 13.0
+theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 16
+text = "100$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SliderThingy" type="Sprite2D" parent="Slider2" unique_id=1665673706]
+position = Vector2(0, 41)
+texture = ExtResource("6_mgc1s")
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Slider2" unique_id=670336747]
+position = Vector2(0, -66.5)
+scale = Vector2(0.15, 0.15)
+sprite_frames = ExtResource("4_5qf1t")
+
+[node name="Button3" type="Sprite2D" parent="." unique_id=1202268106]
+position = Vector2(321, 42.5)
+scale = Vector2(2, 2)
+texture = ExtResource("8_c4ttu")
+
+[node name="Button" type="Button" parent="Button3" unique_id=1013444977]
+show_behind_parent = true
+offset_left = -14.5
+offset_top = -17.0
+offset_right = 14.0
+offset_bottom = 9.5
+
+[node name="Keyhole2" type="Sprite2D" parent="Button3" unique_id=829853170]
+position = Vector2(30.75, 5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_tngv2")
+script = SubResource("GDScript_8issi")
+
+[node name="Button4" type="Button" parent="Button3/Keyhole2" unique_id=1418422486]
+show_behind_parent = true
+offset_left = -7.5
+offset_top = -7.0
+offset_right = 7.5
+offset_bottom = 7.5
+
+[node name="Keyhole" type="Sprite2D" parent="Button3" unique_id=1947735912]
+position = Vector2(-31.25, 4.75)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_tngv2")
+script = ExtResource("12_8issi")
+
+[node name="Button3" type="Button" parent="Button3/Keyhole" unique_id=1420910576]
+show_behind_parent = true
+offset_left = -8.5
+offset_top = -7.5
+offset_right = 7.0
+offset_bottom = 7.0
+
+[node name="Button2" type="Sprite2D" parent="Button3" unique_id=426562084]
+position = Vector2(-0.5, 28)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_8l818")
+
+[node name="Label" type="Label" parent="Button3/Button2" unique_id=1926322938]
+offset_left = -34.5
+offset_top = -10.0
+offset_right = 33.5
+offset_bottom = 13.0
+theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 16
+text = "1t$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button2Open" type="Sprite2D" parent="Button3" unique_id=800720982]
+visible = false
+position = Vector2(0, -20)
+texture = ExtResource("13_mrqbj")
+
+[node name="Button2OpenPressed" type="Sprite2D" parent="Button3" unique_id=134845476]
+visible = false
+position = Vector2(0, -20)
+texture = ExtResource("14_cg1r7")
+
+[node name="knob" type="AnimatedSprite2D" parent="." unique_id=1237995193]
+position = Vector2(495, 57)
+sprite_frames = ExtResource("10_1rang")
+frame_progress = 0.85151684
+script = ExtResource("12_1rang")
+
+[node name="Button2" type="Button" parent="knob" unique_id=1300952866]
+show_behind_parent = true
+offset_left = -28.5
+offset_top = -28.5
+offset_right = 27.0
+offset_bottom = 23.0
+script = ExtResource("14_enpss")
+
+[node name="Label" type="Label" parent="knob" unique_id=1639260818]
+offset_left = -73.0
+offset_top = 14.5
+offset_right = -33.0
+offset_bottom = 41.5
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="knob/Label" unique_id=1562778848]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = -42.36
+offset_top = -29.220001
+offset_right = -2.3600006
+offset_bottom = -2.2200003
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="knob/Label" unique_id=569679783]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = -44.36
+offset_top = -52.22
+offset_right = -4.3600006
+offset_bottom = -25.220001
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="knob/Label" unique_id=885362974]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = -37.36
+offset_top = -69.22
+offset_right = 2.6399994
+offset_bottom = -42.22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="knob/Label" unique_id=1987701174]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = -25.36
+offset_top = -84.22
+offset_right = 14.639999
+offset_bottom = -57.22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="knob/Label" unique_id=695885456]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = 52.64
+offset_top = -87.22
+offset_right = 92.64
+offset_bottom = -60.22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="knob/Label" unique_id=1383877553]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = 68.14
+offset_top = -71.22
+offset_right = 108.14
+offset_bottom = -44.22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label7" type="Label" parent="knob/Label" unique_id=287036191]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = 76.64
+offset_top = -52.22
+offset_right = 116.64
+offset_bottom = -25.220001
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label8" type="Label" parent="knob/Label" unique_id=1761856607]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = 77.64
+offset_top = -26.220001
+offset_right = 117.64003
+offset_bottom = 0.77999973
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "9"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label9" type="Label" parent="knob/Label" unique_id=744777411]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = 72.14
+offset_top = -8.720001
+offset_right = 112.14
+offset_bottom = 18.279999
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label10" type="Label" parent="knob/Label" unique_id=191962027]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.90900004
+anchor_top = 0.36
+anchor_right = 0.90900004
+anchor_bottom = 0.36
+offset_left = 17.14
+offset_top = 16.279999
+offset_right = 57.14
+offset_bottom = 43.28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 20
+text = "11"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="splosion" type="AnimatedSprite2D" parent="knob" unique_id=165413157]
+position = Vector2(0.5, 50.5)
+scale = Vector2(0.15, 0.15)
+sprite_frames = ExtResource("4_5qf1t")
+
+[node name="BrokenButton" type="Sprite2D" parent="knob" unique_id=2050105496]
+visible = false
+show_behind_parent = true
+position = Vector2(0.5, 50.5)
+texture = ExtResource("16_7plpp")
+
+[node name="Button" type="Sprite2D" parent="knob" unique_id=1922233724]
+position = Vector2(0.5, 50.5)
+texture = ExtResource("3_8l818")
+
+[node name="Label" type="Label" parent="knob/Button" unique_id=1135753730]
+offset_left = -34.5
+offset_top = -10.0
+offset_right = 33.5
+offset_bottom = 13.0
+theme_override_colors/font_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+theme_override_colors/font_outline_color = Color(18.892002, 18.892002, 18.892002, 1)
+theme_override_fonts/font = ExtResource("2_nk23n")
+theme_override_font_sizes/font_size = 16
+text = "100$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Arrow" type="Sprite2D" parent="knob" unique_id=1297622333]
+show_behind_parent = true
+rotation = -1.3089969
+scale = Vector2(1.065, 1)
+texture = ExtResource("11_o821d")
+
+[node name="Label2" type="Label" parent="knob" unique_id=1523590428]
+offset_left = 80.0
+offset_top = 13.0
+offset_right = 179.0
+offset_bottom = 36.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+text = "speed"
+
+[node name="Label" type="Label" parent="knob/Label2" unique_id=1098156720]
+layout_mode = 0
+offset_left = -15.0
+offset_top = 26.0
+offset_right = 68.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("2_nk23n")
+text = "x1"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="knob" unique_id=921495627]
+stream = ExtResource("17_r6t13")
+script = ExtResource("2_r6t13")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="knob/AudioStreamPlayer" unique_id=1067604693]
+stream = ExtResource("19_b65qd")
+script = ExtResource("20_ftc52")
+splosion = ExtResource("19_b65qd")
+
+[node name="Label" type="Label" parent="." unique_id=2065748002]
+visible = false
+offset_left = 232.5
+offset_top = -130.0
+offset_right = 408.5
+offset_bottom = -108.0
+text = "you won gambling. yay! :)"
+
+[connection signal="money_amount" from="Money" to="Money" method="_on_money_amount"]
+[connection signal="money_amount" from="Money" to="Money" method="_on_money_money_amount"]
+[connection signal="money_amount" from="Money" to="Slider" method="_on_money_money_amount"]
+[connection signal="money_amount" from="Money" to="Slider2" method="_on_money_money_amount"]
+[connection signal="money_amount" from="Money" to="Button3/Keyhole" method="_on_money_money_amount"]
+[connection signal="money_amount" from="Money" to="knob" method="_on_money_money_amount"]
+[connection signal="cost" from="Slider" to="Money" method="_cost"]
+[connection signal="payout" from="Slider" to="Money" method="_on_slider_payout"]
+[connection signal="pressed" from="Slider/Button" to="Money" method="_on_button_pressed"]
+[connection signal="pressed" from="Slider/Button" to="Slider" method="_on_button2_pressed"]
+[connection signal="pressed" from="Slider/Button" to="Slider" method="_on_button_pressed"]
+[connection signal="cost" from="Slider2" to="Money" method="_cost"]
+[connection signal="skill" from="Slider2" to="Money" method="_on_slider_2_skill"]
+[connection signal="pressed" from="Slider2/Button2" to="Money" method="_on_button_pressed"]
+[connection signal="pressed" from="Slider2/Button2" to="Slider" method="_on_button_pressed"]
+[connection signal="pressed" from="Slider2/Button2" to="Slider2" method="_on_button_pressed"]
+[connection signal="pressed" from="Button3/Button" to="Button3/Keyhole2" method="_on_button_pressed"]
+[connection signal="pressed" from="Button3/Button" to="Button3/Keyhole" method="_on_button_pressed"]
+[connection signal="pressed" from="Button3/Keyhole2/Button4" to="Money" method="_on_button_4_pressed"]
+[connection signal="pressed" from="Button3/Keyhole2/Button4" to="Button3/Keyhole" method="_on_button_4_pressed"]
+[connection signal="cost" from="Button3/Keyhole" to="Money" method="_cost"]
+[connection signal="unlock" from="Button3/Keyhole" to="knob" method="_on_keyhole_unlock"]
+[connection signal="pressed" from="Button3/Keyhole/Button3" to="Button3/Keyhole" method="_on_button_3_pressed"]
+[connection signal="click" from="knob" to="knob/AudioStreamPlayer" method="_on_knob_click"]
+[connection signal="cost" from="knob" to="Money" method="_on_knob_cost"]
+[connection signal="cost" from="knob" to="Money" method="_cost"]
+[connection signal="frame_changed" from="knob" to="knob/AudioStreamPlayer" method="_on_knob_frame_changed"]
+[connection signal="speed" from="knob" to="Money" method="_on_knob_speed"]
+[connection signal="splosion_sfx" from="knob" to="knob/AudioStreamPlayer/AudioStreamPlayer" method="_on_knob_splosion_sfx"]
+[connection signal="pressed" from="knob/Button2" to="Money" method="_on_button_2_pressed"]
+[connection signal="pressed" from="knob/Button2" to="knob" method="_on_button_2_pressed"]
+[connection signal="pressed" from="knob/Button2" to="knob" method="_on_button_pressed"]

@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dlnsl8lc713nd"]
+
+[ext_resource type="Texture2D" uid="uid://ce32qp4p8vt4q" path="res://sprites/knob_base.png" id="1_fdeis"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xn0y"]
+atlas = ExtResource("1_fdeis")
+region = Rect2(0, 0, 75, 75)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uu6ny"]
+atlas = ExtResource("1_fdeis")
+region = Rect2(75, 0, 75, 75)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xn0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uu6ny")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
